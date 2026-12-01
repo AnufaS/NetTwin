@@ -1,0 +1,13 @@
+optimizer:
+  n_trials: 40
+  timeout_seconds: 30
+  weights:
+    alpha: 0.25      # normalized latency weight
+    beta: 0.35       # disruption risk weight
+    gamma: 0.40      # residual risk weight
+  constraints:
+    max_mandatory_violations: 0
+    min_critical_availability: 0.95
+    max_latency_ms: 50.0
+  fallback:
+    max_evaluations: 20

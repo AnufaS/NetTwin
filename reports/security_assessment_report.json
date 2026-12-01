@@ -1,0 +1,59 @@
+{
+  "project": "NetTwin Secure \u2014 ML-Powered Digital Twin for Secure Network Configuration",
+  "timestamp": "2026-10-18T13:44:07.695025",
+  "digital_twin": {
+    "name": "Enterprise-Core-Twin-01",
+    "version": "1.0.0",
+    "description": "Realistic multi-zone enterprise digital twin model with DMZ, Employee, Management, Application, and Database tiers",
+    "total_nodes": 12,
+    "total_links": 22,
+    "total_firewall_rules": 10,
+    "zones": [
+      "Application",
+      "DMZ",
+      "Database",
+      "Employee",
+      "External",
+      "Management",
+      "Monitoring"
+    ]
+  },
+  "security_analysis": {
+    "total_findings": 0,
+    "critical_violations": 0,
+    "high_violations": 0,
+    "medium_findings": 0,
+    "findings": []
+  },
+  "network_simulation": {
+    "backend": "NetTwin-Deterministic-Simulator",
+    "average_path_latency_ms": 5.53,
+    "max_path_latency_ms": 19.7,
+    "bottleneck_bandwidth_mbps": 1000.0,
+    "critical_availability_ratio": 1.0,
+    "service_disruption_score": 0.0,
+    "critical_services_online": true
+  },
+  "machine_learning_inference": {
+    "available": true,
+    "model_version": "NetTwin-RF-GB-v1.0",
+    "is_safe_predicted": true,
+    "safety_confidence": 0.9978,
+    "predicted_latency_ms": 5.53,
+    "predicted_availability": 1.0
+  },
+  "optimization_summary": {
+    "optimizer_used": "Deterministic-Constrained-Grid-Search",
+    "total_evaluated": 24,
+    "feasible_found": 12,
+    "infeasible_rejected": 12,
+    "best_candidate_id": "GRID-CANDIDATE-000",
+    "best_candidate_score": 0.0193
+  },
+  "assumptions_and_limitations": [
+    "Latency is modeled by summing shortest active link path latencies in NetworkX.",
+    "Bandwidth bottleneck reflects minimum link capacity along shortest path.",
+    "Simulation metrics reflect virtualized digital twin models and do not directly modify host OS network stacks.",
+    "Machine learning confidence scores are non-authoritative and subordinate to deterministic firewall rules."
+  ]
+}

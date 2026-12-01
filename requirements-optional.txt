@@ -1,0 +1,7 @@
+# Optional components for advanced research extensions:
+# Mininet (Linux only - requires root and OpenFlow/Open vSwitch environment)
+# mininet>=2.3.0
+
+# Optional Graph Neural Network dependencies (PyTorch Geometric)
+# torch>=2.0.0
+# torch-geometric>=2.4.0

@@ -1,0 +1,25 @@
+model_training:
+  random_seed: 42
+  test_size: 0.25
+  n_estimators: 100
+  max_depth: 8
+  min_samples_split: 4
+
+classification:
+  target: "is_safe"
+  model_type: "RandomForestClassifier"
+  metrics: ["accuracy", "precision", "recall", "f1", "confusion_matrix"]
+
+regression_latency:
+  target: "modeled_latency"
+  model_type: "RandomForestRegressor"
+  metrics: ["mae", "rmse", "r2"]
+
+regression_availability:
+  target: "modeled_availability"
+  model_type: "GradientBoostingRegressor"
+  metrics: ["mae", "rmse", "r2"]
+
+dataset_generation:
+  num_samples: 120
+  random_seed: 1337

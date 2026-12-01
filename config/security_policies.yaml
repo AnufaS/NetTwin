@@ -1,0 +1,53 @@
+version: "1.0.0"
+mandatory_policies:
+  - id: "POL-001"
+    name: "Forbid Employee Direct Database Access"
+    type: "DENY"
+    src_zone: "Employee"
+    dst_zone: "Database"
+    severity: "CRITICAL"
+    remediation: "Remove any firewall rules allowing employee subnets to communicate directly with Database servers. Enforce 3-tier architecture through App tier."
+
+  - id: "POL-002"
+    name: "Forbid External Direct Database Access"
+    type: "DENY"
+    src_zone: "External"
+    dst_zone: "Database"
+    severity: "CRITICAL"
+    remediation: "Drop all external perimeter traffic destined for internal database ports and zones."
+
+  - id: "POL-003"
+    name: "Block External Access to Management Ports"
+    type: "DENY"
+    src_zone: "External"
+    dst_ports: [22, 3389, 8443, 23, 8080]
+    severity: "HIGH"
+    remediation: "Prohibit public exposure of SSH, RDP, and admin management ports on edge perimeter."
+
+  - id: "POL-004"
+    name: "Prevent Unauthorized Lateral Movement"
+    type: "DENY"
+    src_zone: "DMZ"
+    dst_zone: "Database"
+    severity: "HIGH"
+    remediation: "DMZ web tier must not communicate directly with Database tier; all database access must originate from Application tier."
+
+  - id: "POL-005"
+    name: "Ensure Critical Service Availability"
+    type: "AVAILABILITY"
+    target_nodes: ["web_srv", "app_srv", "db_srv"]
+    severity: "HIGH"
+    remediation: "Verify edge and core routing links to ensure production business services remain reachable for authorized flows."
+
+  - id: "POL-006"
+    name: "Detect Overly Permissive Any-Any Rules"
+    type: "AUDIT"
+    forbidden_pattern: "ANY_TO_ANY_ALLOW"
+    severity: "HIGH"
+    remediation: "Scope firewall rules with specific source/destination zones, IP addresses, protocols, and destination ports."
+
+  - id: "POL-007"
+    name: "Detect Disabled Service Access"
+    type: "AUDIT"
+    severity: "MEDIUM"
+    remediation: "Firewall rules should not allow traffic to disabled nodes or unhosted service ports."

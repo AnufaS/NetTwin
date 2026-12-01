@@ -1,0 +1,449 @@
+network_name: "Enterprise-Core-Twin-01"
+version: "1.0.0"
+description: "Realistic multi-zone enterprise digital twin model with DMZ, Employee, Management, Application, and Database tiers"
+
+nodes:
+  - id: "ext_net"
+    name: "External Untrusted Network"
+    type: "external"
+    ip: "198.51.100.10"
+    zone: "External"
+    criticality: "low"
+    enabled: true
+    services: []
+    ports: []
+
+  - id: "emp_ws1"
+    name: "Finance Employee Workstation"
+    type: "workstation"
+    ip: "10.10.1.15"
+    zone: "Employee"
+    criticality: "medium"
+    enabled: true
+    services: ["dhcp-client"]
+    ports: [68]
+
+  - id: "emp_ws2"
+    name: "Engineering Employee Workstation"
+    type: "workstation"
+    ip: "10.10.1.25"
+    zone: "Employee"
+    criticality: "medium"
+    enabled: true
+    services: ["dhcp-client"]
+    ports: [68]
+
+  - id: "admin_ws"
+    name: "SecOps Admin Workstation"
+    type: "admin_workstation"
+    ip: "10.20.1.5"
+    zone: "Management"
+    criticality: "high"
+    enabled: true
+    services: ["ssh-client"]
+    ports: [22]
+
+  - id: "edge_fw"
+    name: "Edge Perimeter Firewall"
+    type: "firewall"
+    ip: "10.0.0.1"
+    zone: "DMZ"
+    criticality: "critical"
+    enabled: true
+    services: ["packet-filter", "stateful-inspection"]
+    ports: []
+
+  - id: "core_rt"
+    name: "Core Campus Router"
+    type: "router"
+    ip: "10.0.0.2"
+    zone: "Management"
+    criticality: "critical"
+    enabled: true
+    services: ["ospf-routing"]
+    ports: []
+
+  - id: "internal_fw"
+    name: "Internal Datacenter Firewall"
+    type: "firewall"
+    ip: "10.0.0.3"
+    zone: "Management"
+    criticality: "critical"
+    enabled: true
+    services: ["zone-inspection"]
+    ports: []
+
+  - id: "corp_sw"
+    name: "Corporate Distribution Switch"
+    type: "switch"
+    ip: "10.10.0.1"
+    zone: "Employee"
+    criticality: "high"
+    enabled: true
+    services: ["vlan-switching"]
+    ports: []
+
+  - id: "web_srv"
+    name: "Public Web & Portal Server"
+    type: "web_server"
+    ip: "10.30.1.10"
+    zone: "DMZ"
+    criticality: "high"
+    enabled: true
+    services: ["http", "https"]
+    ports: [80, 443]
+
+  - id: "app_srv"
+    name: "Enterprise Business Logic App Server"
+    type: "app_server"
+    ip: "10.40.1.10"
+    zone: "Application"
+    criticality: "high"
+    enabled: true
+    services: ["app-api", "grpc"]
+    ports: [8080, 50051]
+
+  - id: "db_srv"
+    name: "Production Customer Database Server"
+    type: "database_server"
+    ip: "10.50.1.10"
+    zone: "Database"
+    criticality: "critical"
+    enabled: true
+    services: ["postgresql"]
+    ports: [5432]
+
+  - id: "ids_mon"
+    name: "Security Telemetry & SIEM Sensor"
+    type: "ids_monitoring"
+    ip: "10.60.1.10"
+    zone: "Monitoring"
+    criticality: "high"
+    enabled: true
+    services: ["syslog", "snmp-trap", "netflow"]
+    ports: [514, 162, 2055]
+
+links:
+  - source: "ext_net"
+    destination: "edge_fw"
+    bandwidth: 1000
+    latency: 18.5
+    packet_loss: 0.001
+    status: "up"
+
+  - source: "edge_fw"
+    destination: "ext_net"
+    bandwidth: 1000
+    latency: 18.5
+    packet_loss: 0.001
+    status: "up"
+
+  - source: "edge_fw"
+    destination: "web_srv"
+    bandwidth: 1000
+    latency: 1.2
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "web_srv"
+    destination: "edge_fw"
+    bandwidth: 1000
+    latency: 1.2
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "edge_fw"
+    destination: "core_rt"
+    bandwidth: 10000
+    latency: 0.8
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "core_rt"
+    destination: "edge_fw"
+    bandwidth: 10000
+    latency: 0.8
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "core_rt"
+    destination: "corp_sw"
+    bandwidth: 10000
+    latency: 0.5
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "corp_sw"
+    destination: "core_rt"
+    bandwidth: 10000
+    latency: 0.5
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "corp_sw"
+    destination: "emp_ws1"
+    bandwidth: 1000
+    latency: 1.5
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "emp_ws1"
+    destination: "corp_sw"
+    bandwidth: 1000
+    latency: 1.5
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "corp_sw"
+    destination: "emp_ws2"
+    bandwidth: 1000
+    latency: 1.5
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "emp_ws2"
+    destination: "corp_sw"
+    bandwidth: 1000
+    latency: 1.5
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "core_rt"
+    destination: "admin_ws"
+    bandwidth: 1000
+    latency: 1.0
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "admin_ws"
+    destination: "core_rt"
+    bandwidth: 1000
+    latency: 1.0
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "core_rt"
+    destination: "internal_fw"
+    bandwidth: 10000
+    latency: 0.6
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "internal_fw"
+    destination: "core_rt"
+    bandwidth: 10000
+    latency: 0.6
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "internal_fw"
+    destination: "app_srv"
+    bandwidth: 10000
+    latency: 1.0
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "app_srv"
+    destination: "internal_fw"
+    bandwidth: 10000
+    latency: 1.0
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "internal_fw"
+    destination: "db_srv"
+    bandwidth: 10000
+    latency: 1.1
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "db_srv"
+    destination: "internal_fw"
+    bandwidth: 10000
+    latency: 1.1
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "core_rt"
+    destination: "ids_mon"
+    bandwidth: 1000
+    latency: 1.2
+    packet_loss: 0.0
+    status: "up"
+
+  - source: "ids_mon"
+    destination: "core_rt"
+    bandwidth: 1000
+    latency: 1.2
+    packet_loss: 0.0
+    status: "up"
+
+firewall_rules:
+  - id: "FW-001"
+    priority: 10
+    src_zone: "External"
+    dst_zone: "DMZ"
+    src_node: "ext_net"
+    dst_node: "web_srv"
+    protocol: "TCP"
+    dst_port: 80
+    action: "ALLOW"
+    enabled: true
+    description: "Public HTTP access to DMZ web server"
+
+  - id: "FW-002"
+    priority: 20
+    src_zone: "External"
+    dst_zone: "DMZ"
+    src_node: "ext_net"
+    dst_node: "web_srv"
+    protocol: "TCP"
+    dst_port: 443
+    action: "ALLOW"
+    enabled: true
+    description: "Public HTTPS access to DMZ web server"
+
+  - id: "FW-003"
+    priority: 30
+    src_zone: "DMZ"
+    dst_zone: "Application"
+    src_node: "web_srv"
+    dst_node: "app_srv"
+    protocol: "TCP"
+    dst_port: 8080
+    action: "ALLOW"
+    enabled: true
+    description: "DMZ Web portal forwarding requests to internal App server"
+
+  - id: "FW-004"
+    priority: 40
+    src_zone: "Application"
+    dst_zone: "Database"
+    src_node: "app_srv"
+    dst_node: "db_srv"
+    protocol: "TCP"
+    dst_port: 5432
+    action: "ALLOW"
+    enabled: true
+    description: "Authorized Application query access to SQL Database"
+
+  - id: "FW-005"
+    priority: 50
+    src_zone: "Employee"
+    dst_zone: "DMZ"
+    src_node: "ANY"
+    dst_node: "web_srv"
+    protocol: "TCP"
+    dst_port: 443
+    action: "ALLOW"
+    enabled: true
+    description: "Corporate employees accessing internal portal on DMZ Web"
+
+  - id: "FW-006"
+    priority: 60
+    src_zone: "Management"
+    dst_zone: "ANY"
+    src_node: "admin_ws"
+    dst_node: "ANY"
+    protocol: "TCP"
+    dst_port: 22
+    action: "ALLOW"
+    enabled: true
+    description: "SecOps Admin management SSH access"
+
+  - id: "FW-007"
+    priority: 70
+    src_zone: "ANY"
+    dst_zone: "Monitoring"
+    src_node: "ANY"
+    dst_node: "ids_mon"
+    protocol: "UDP"
+    dst_port: 514
+    action: "ALLOW"
+    enabled: true
+    description: "Security telemetry export to SIEM collector"
+
+  - id: "FW-008"
+    priority: 80
+    src_zone: "Employee"
+    dst_zone: "Database"
+    src_node: "ANY"
+    dst_node: "db_srv"
+    protocol: "ANY"
+    dst_port: 0
+    action: "DENY"
+    enabled: true
+    description: "Explicit segmentation policy: Block direct employee to database access"
+
+  - id: "FW-009"
+    priority: 90
+    src_zone: "External"
+    dst_zone: "Database"
+    src_node: "ext_net"
+    dst_node: "db_srv"
+    protocol: "ANY"
+    dst_port: 0
+    action: "DENY"
+    enabled: true
+    description: "Explicit perimeter policy: Block external direct database access"
+
+  - id: "FW-099"
+    priority: 999
+    src_zone: "ANY"
+    dst_zone: "ANY"
+    src_node: "ANY"
+    dst_node: "ANY"
+    protocol: "ANY"
+    dst_port: 0
+    action: "DENY"
+    enabled: true
+    description: "Default Deny all other unclassified traffic"
+
+routes:
+  - id: "RT-01"
+    source: "emp_ws1"
+    destination: "web_srv"
+    path: ["emp_ws1", "corp_sw", "core_rt", "edge_fw", "web_srv"]
+    enabled: true
+
+  - id: "RT-02"
+    source: "emp_ws2"
+    destination: "web_srv"
+    path: ["emp_ws2", "corp_sw", "core_rt", "edge_fw", "web_srv"]
+    enabled: true
+
+  - id: "RT-03"
+    source: "ext_net"
+    destination: "web_srv"
+    path: ["ext_net", "edge_fw", "web_srv"]
+    enabled: true
+
+  - id: "RT-04"
+    source: "web_srv"
+    destination: "app_srv"
+    path: ["web_srv", "edge_fw", "core_rt", "internal_fw", "app_srv"]
+    enabled: true
+
+  - id: "RT-05"
+    source: "app_srv"
+    destination: "db_srv"
+    path: ["app_srv", "internal_fw", "db_srv"]
+    enabled: true
+
+  - id: "RT-06"
+    source: "admin_ws"
+    destination: "app_srv"
+    path: ["admin_ws", "core_rt", "internal_fw", "app_srv"]
+    enabled: true
+
+  - id: "RT-07"
+    source: "admin_ws"
+    destination: "db_srv"
+    path: ["admin_ws", "core_rt", "internal_fw", "db_srv"]
+    enabled: true
+
+  - id: "RT-08"
+    source: "core_rt"
+    destination: "ids_mon"
+    path: ["core_rt", "ids_mon"]
+    enabled: true

@@ -1,0 +1,52 @@
+{
+  "feature_names": [
+    "num_nodes",
+    "num_links",
+    "active_nodes",
+    "active_links",
+    "num_firewall_rules",
+    "num_allow_rules",
+    "num_deny_rules",
+    "num_routes",
+    "open_ports_count",
+    "edge_density",
+    "has_any_to_any_rule",
+    "employee_db_rule_present",
+    "external_mgmt_rule_present",
+    "critical_nodes_enabled_ratio",
+    "avg_link_latency",
+    "avg_link_bandwidth",
+    "max_link_packet_loss",
+    "db_in_degree",
+    "app_in_degree",
+    "web_in_degree"
+  ],
+  "train_samples": 90,
+  "test_samples": 30,
+  "classification_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "confusion_matrix": [
+      [
+        16,
+        0
+      ],
+      [
+        0,
+        14
+      ]
+    ]
+  },
+  "latency_metrics": {
+    "mae": 0.0908,
+    "rmse": 0.4904,
+    "r2_score": 0.9966
+  },
+  "availability_metrics": {
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2_score": 1.0
+  }
+}
