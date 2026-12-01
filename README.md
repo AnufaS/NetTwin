@@ -2,10 +2,8 @@
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-25%20Passed-brightgreen.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey.svg)]()
-
-> **Final-Year B.Tech / M.Sc Cybersecurity Research Project**
+>  
 > A console-based cyber range, digital twin simulation, and machine learning framework for proactive network configuration security verification.
 
 ---
