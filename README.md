@@ -44,102 +44,12 @@ Modern enterprise networks face constant configuration churn—firewall rules ar
 - **SQLite** — Embedded configuration snapshot and audit history storage
 - **Tabulate & Rich** — Formatted ASCII terminal tables and indicators
 - **Matplotlib** — Non-blocking topology visualization PNG generation
-- **pytest** — Automated test suite (25 unit and integration tests)
+- **pytest** — Automated test suite 
 
 ---
 
-## 4. Project Directory Structure
 
-```
-NetTwin-Secure/
-├── main.py                         # Application CLI entrypoint
-├── requirements.txt                # Core dependencies
-├── requirements-optional.txt       # Optional extensions (Mininet, PyG)
-├── pyproject.toml                  # Packaging and pytest configuration
-├── README.md                       # Comprehensive project documentation
-├── QUICKSTART.md                   # Exact execution commands for Win/Linux
-├── LICENSE                         # MIT License
-├── .gitignore                      # Git ignore patterns
-├── config/
-│   ├── default_network.yaml        # Default 12-node enterprise topology
-│   ├── security_policies.yaml      # 7 mandatory security policies
-│   ├── optimizer.yaml              # Optimization weights and constraints
-│   └── model_config.yaml           # ML hyperparameters and features
-├── src/
-│   └── nettwin_secure/
-│       ├── __init__.py
-│       ├── settings.py             # System paths and directories
-│       ├── network_model.py        # Digital twin NetworkX graph model
-│       ├── validators.py           # Configuration integrity checking
-│       ├── security_analyzer.py    # Deterministic policy verification
-│       ├── simulation_engine.py    # Latency, bandwidth, and availability
-│       ├── feature_extractor.py    # 20-feature topology vectorizer
-│       ├── dataset_generator.py    # Ground-truth labeled data generator
-│       ├── ml_trainer.py           # Scikit-learn training pipeline
-│       ├── ml_predictor.py         # Forward inference module
-│       ├── optimizer.py            # Optuna risk-aware constrained optimizer
-│       ├── recommendation_engine.py# Explainable operator recommendations
-│       ├── scenario_runner.py      # 8 Predefined security threat scenarios
-│       ├── report_generator.py     # Plain text & JSON audit reporting
-│       ├── database.py             # SQLite persistence engine
-│       ├── audit_logger.py         # Action logging wrapper
-│       ├── cli.py                  # 12-option interactive menu & flags
-│       └── utils.py                # Terminal formatting helpers
-├── data/
-│   └── generated/                  # Synthesized CSV datasets
-├── models/                         # Persisted .joblib models & metadata
-├── database/                       # SQLite database file
-├── reports/                        # Exported TXT, JSON, and PNG reports
-├── tests/                          # 25 pytest tests (5 test files)
-├── scripts/                        # Standalone evaluation & training scripts
-└── docs/                           # In-depth academic documentation
-```
-
----
-
-## 5. Quickstart & Commands
-
-### Running the Interactive Console
-```bash
-python main.py
-```
-
-Menu options:
-
-| # | Option | What it does |
-| :-- | :--- | :--- |
-| 1 | View topology | Nodes, links and a PNG diagram of the network |
-| 2 | Configuration | Reload default, load a custom YAML, inspect firewall rules, zones and routes |
-| 3 | Simulate current network | Latency, bandwidth, availability and disruption score |
-| 4 | Analyze security policies | Checks the network against the mandatory security policies |
-| 5 | Propose a change | Test a firewall rule, link change or node toggle in an isolated copy, then deploy only if safe |
-| 6 | Run security scenarios | Eight predefined attack and misconfiguration scenarios |
-| 7 | Find safest optimization | Risk-aware search with zero security violations |
-| 8 | ML models | Predict, train, evaluate, generate dataset |
-| 9 | History & rollback | Restore the previous configuration |
-| 10 | Generate reports | TXT and JSON security assessment reports |
-| 11 | View audit records | Latest entries from the SQLite audit trail |
-| 12 | Run full demonstration | End-to-end demo of all of the above |
-| 0 | Exit | |
-
-### Running the Complete Automated Demo
-```bash
-python main.py --demo
-```
-
-### Running the 25-Test Pytest Suite
-```bash
-pytest -v
-```
-
-### Running the 3-Approach Comparative Experiment
-```bash
-python scripts/run_experiments.py
-```
-
----
-
-## 6. Academic Research Comparison
+## 4. Academic Research Comparison
 
 Results from running `python scripts/run_experiments.py`:
 
@@ -156,5 +66,5 @@ Notes on Approach C:
 
 ---
 
-## 7. License
+## 5. License
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
